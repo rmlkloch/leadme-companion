@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0056b3">
+  <meta name="description" content="LeadMe Companion - Mobile-first PWA for seamless guidance and productivity.">
+  <title>LeadMe Companion</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- PWA Manifest & Stylesheet -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- App Script -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>LeadMe</h1>
+    <button class="icon-button" aria-label="Refresh Tickets" title="Refresh">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main id="app-container" class="app-container">
+    
+    <div id="empty-state" class="empty-state" style="display: none;">
+      <div class="empty-state-icon">🎉</div>
+      <p>All caught up! No open tickets.</p>
+    </div>
+
+    <div id="ticket-list" class="ticket-list">
+    </div>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Resolve Modal -->
+  <dialog id="resolve-modal" class="modal">
+    <div class="modal-content">
+      <h2>Resolve Ticket</h2>
+      <p class="modal-subtitle">Responding to customer@example.com</p>
+      <textarea id="resolve-answer" placeholder="Type your answer here..." rows="6"></textarea>
+      <div class="modal-actions">
+        <button class="secondary-button" id="cancel-resolve">Cancel</button>
+        <button class="primary-button" id="send-answer">Send Answer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((registration) => {
+            console.log('[Service Worker] Registered successfully with scope:', registration.scope);
+          })
+          .catch((error) => {
+            console.error('[Service Worker] Registration failed:', error);
+          });
+      });
+    }
+  </script>
+</body>
+</html>
