@@ -68,8 +68,21 @@ async function fetchOpenTickets() {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     
-    const tickets = await response.json();
-    renderTickets(tickets);
+    const rawData = await response.json();
+    console.log("Raw API Response:", rawData);
+
+    let ticketsArray = [];
+    if (Array.isArray(rawData)) {
+        ticketsArray = rawData;
+    } else if (rawData && Array.isArray(rawData.tickets)) {
+        ticketsArray = rawData.tickets;
+    } else if (rawData && Array.isArray(rawData.data)) {
+        ticketsArray = rawData.data;
+    } else {
+        console.error("Unexpected API format:", rawData);
+    }
+
+    renderTickets(ticketsArray);
 
   } catch (error) {
     console.error("Failed to fetch open tickets:", error);
