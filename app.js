@@ -5,6 +5,8 @@ const API_BASE_URL = window.location.hostname === "localhost" || window.location
   ? LOCAL_API_URL 
   : PRODUCTION_API_URL;
 
+console.log("Connecting to API endpoint:", API_BASE_URL);
+
 // DOM Elements
 let ticketList;
 let emptyState;
